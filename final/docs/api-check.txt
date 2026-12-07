@@ -1,0 +1,106 @@
+$ curl -s http://localhost:8080/health
+{"status":"UP","service":"gateway"}
+
+$ curl -s -i -X POST http://localhost:8080/currencies -H 'Content-Type: application/json' -d '{"code":"USD","name":"Доллар США"}'
+HTTP/1.1 201 
+Server: nginx/1.27.5
+Date: Mon, 07 Dec 2026 18:43:15 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+
+{"code":"USD","name":"Доллар США"}
+
+$ curl -s -i -X POST http://localhost:8080/currencies -H 'Content-Type: application/json' -d '{"code":"EUR","name":"Евро"}'
+HTTP/1.1 201 
+Server: nginx/1.27.5
+Date: Mon, 07 Dec 2026 18:43:15 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+
+{"code":"EUR","name":"Евро"}
+
+$ curl -s http://localhost:8080/currencies
+[{"code":"EUR","name":"Евро"},{"code":"USD","name":"Доллар США"}]
+
+$ curl -s -i -X POST http://localhost:8080/rates -H 'Content-Type: application/json' -d '{"currency":"USD","rate":92.5,"rateDate":"2026-01-15"}'
+HTTP/1.1 201 
+Server: nginx/1.27.5
+Date: Mon, 07 Dec 2026 18:43:16 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+
+{"id":1,"currency":"USD","rate":92.5,"rateDate":"2026-01-15"}
+
+$ curl -s -X POST http://localhost:8080/rates -H 'Content-Type: application/json' -d '{"currency":"USD","rate":93.1,"rateDate":"2026-01-16"}'
+{"id":2,"currency":"USD","rate":93.1,"rateDate":"2026-01-16"}
+
+$ curl -s -X POST http://localhost:8080/rates -H 'Content-Type: application/json' -d '{"currency":"USD","rate":91.8,"rateDate":"2026-01-17"}'
+{"id":3,"currency":"USD","rate":91.8,"rateDate":"2026-01-17"}
+
+$ curl -s -X POST http://localhost:8080/rates -H 'Content-Type: application/json' -d '{"currency":"EUR","rate":100.2,"rateDate":"2026-01-17"}'
+{"id":4,"currency":"EUR","rate":100.2,"rateDate":"2026-01-17"}
+
+$ curl -s 'http://localhost:8080/rates?currency=USD'
+[{"id":1,"currency":"USD","rate":92.5000,"rateDate":"2026-01-15"},{"id":2,"currency":"USD","rate":93.1000,"rateDate":"2026-01-16"},{"id":3,"currency":"USD","rate":91.8000,"rateDate":"2026-01-17"}]
+
+$ curl -s -i http://localhost:8080/analytics/summary/USD
+HTTP/1.1 200 
+Server: nginx/1.27.5
+Date: Mon, 07 Dec 2026 18:43:16 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+X-Cache: MISS
+
+{"currency":"USD","name":"Доллар США","count":3,"from":"2026-01-15","to":"2026-01-17","min":91.8000,"max":93.1000,"average":92.4667,"change":-0.7000,"changePercent":-0.76}
+
+$ curl -s -i http://localhost:8080/analytics/summary/USD
+HTTP/1.1 200 
+Server: nginx/1.27.5
+Date: Mon, 07 Dec 2026 18:43:16 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+X-Cache: HIT
+
+{"currency":"USD","name":"Доллар США","count":3,"from":"2026-01-15","to":"2026-01-17","min":91.8000,"max":93.1000,"average":92.4667,"change":-0.7000,"changePercent":-0.76}
+
+$ curl -s 'http://localhost:8080/analytics/convert?from=USD&to=EUR&amount=100'
+{"from":"USD","to":"EUR","amount":100,"result":91.62}
+
+$ curl -s 'http://localhost:8080/analytics/convert?from=EUR&to=RUB&amount=10'
+{"from":"EUR","to":"RUB","amount":10,"result":1002.00}
+
+$ curl -s -i -X POST http://localhost:8080/rates -H 'Content-Type: application/json' -d '{"currency":"GBP","rate":115,"rateDate":"2026-01-17"}'
+HTTP/1.1 422 
+Server: nginx/1.27.5
+Date: Mon, 07 Dec 2026 18:43:17 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+
+{"timestamp":"2026-12-07T18:43:17.117+00:00","status":422,"error":"Unprocessable Entity","message":"Валюты GBP нет в справочнике","path":"/rates"}
+
+$ curl -s -i -X POST http://localhost:8080/rates -H 'Content-Type: application/json' -d '{"currency":"USD","rate":90,"rateDate":"2026-01-17"}'
+HTTP/1.1 409 
+Server: nginx/1.27.5
+Date: Mon, 07 Dec 2026 18:43:17 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+
+{"timestamp":"2026-12-07T18:43:17.161+00:00","status":409,"error":"Conflict","message":"Курс USD на 2026-01-17 уже есть","path":"/rates"}
+
+$ curl -s -i http://localhost:8080/analytics/summary/CNY
+HTTP/1.1 404 
+Server: nginx/1.27.5
+Date: Mon, 07 Dec 2026 18:43:17 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+
+{"timestamp":"2026-12-07T18:43:17.197+00:00","status":404,"error":"Not Found","message":"Валюта CNY не найдена","path":"/analytics/summary/CNY"}
+

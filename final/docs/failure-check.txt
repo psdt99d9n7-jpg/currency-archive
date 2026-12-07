@@ -1,0 +1,43 @@
+$ docker compose stop currency-service
+ Container final-currency-service-1 Stopping 
+ Container final-currency-service-1 Stopped 
+
+
+$ curl -s -i -X POST http://localhost:8080/rates -H 'Content-Type: application/json' -d '{"currency":"USD","rate":95,"rateDate":"2026-01-20"}'
+HTTP/1.1 503 
+Server: nginx/1.27.5
+Date: Mon, 07 Dec 2026 18:42:21 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+
+{"timestamp":"2026-12-07T18:42:21.840+00:00","status":503,"error":"Service Unavailable","message":"currency-service недоступен","path":"/rates"}
+
+$ docker compose start currency-service
+ Container final-db-1 Waiting 
+ Container final-db-1 Healthy 
+ Container final-currency-service-1 Starting 
+ Container final-currency-service-1 Started 
+
+
+$ docker compose stop redis
+ Container final-redis-1 Stopping 
+ Container final-redis-1 Stopped 
+
+
+$ curl -s -i http://localhost:8080/analytics/summary/USD
+HTTP/1.1 200 
+Server: nginx/1.27.5
+Date: Mon, 07 Dec 2026 18:42:29 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+X-Cache: MISS
+
+{"currency":"USD","name":"Доллар США","count":3,"from":"2026-01-15","to":"2026-01-17","min":91.8000,"max":93.1000,"average":92.4667,"change":-0.7000,"changePercent":-0.76}
+
+$ docker compose start redis
+ Container final-redis-1 Starting 
+ Container final-redis-1 Started 
+
+

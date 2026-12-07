@@ -1,0 +1,8 @@
+$ docker compose ps
+NAME                        IMAGE                     COMMAND                  SERVICE             CREATED          STATUS                    PORTS
+final-analytics-service-1   final-analytics-service   "java -jar app.jar"      analytics-service   18 seconds ago   Up 11 seconds             8083/tcp
+final-currency-service-1    final-currency-service    "java -jar app.jar"      currency-service    18 seconds ago   Up 12 seconds             8081/tcp
+final-db-1                  postgres:16               "docker-entrypoint.s…"   db                  18 seconds ago   Up 17 seconds (healthy)   5432/tcp
+final-gateway-1             final-gateway             "/docker-entrypoint.…"   gateway             18 seconds ago   Up 11 seconds             0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+final-rates-service-1       final-rates-service       "java -jar app.jar"      rates-service       18 seconds ago   Up 11 seconds             8082/tcp
+final-redis-1               redis:7-alpine            "docker-entrypoint.s…"   redis               18 seconds ago   Up 17 seconds             6379/tcp

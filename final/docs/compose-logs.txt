@@ -1,0 +1,236 @@
+analytics-service-1  | 
+analytics-service-1  |   .   ____          _            __ _ _
+analytics-service-1  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+analytics-service-1  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+analytics-service-1  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+analytics-service-1  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+analytics-service-1  |  =========|_|==============|___/=/_/_/_/
+analytics-service-1  | 
+analytics-service-1  |  :: Spring Boot ::                (v3.3.5)
+analytics-service-1  | 
+analytics-service-1  | 2026-12-07T18:43:07.093Z  INFO 1 --- [           main] c.c.a.AnalyticsServiceApplication        : Starting AnalyticsServiceApplication v1.0.0 using Java 17.0.21.1 with PID 1 (/app/app.jar started by root in /app)
+analytics-service-1  | 2026-12-07T18:43:07.096Z  INFO 1 --- [           main] c.c.a.AnalyticsServiceApplication        : No active profile set, falling back to 1 default profile: "default"
+analytics-service-1  | 2026-12-07T18:43:08.405Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+analytics-service-1  | 2026-12-07T18:43:08.407Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+analytics-service-1  | 2026-12-07T18:43:08.449Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 15 ms. Found 0 Redis repository interfaces.
+analytics-service-1  | 2026-12-07T18:43:09.582Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8083 (http)
+analytics-service-1  | 2026-12-07T18:43:09.599Z  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+analytics-service-1  | 2026-12-07T18:43:09.599Z  INFO 1 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+analytics-service-1  | 2026-12-07T18:43:09.640Z  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+analytics-service-1  | 2026-12-07T18:43:09.642Z  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2230 ms
+analytics-service-1  | 2026-12-07T18:43:11.221Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8083 (http) with context path '/'
+analytics-service-1  | 2026-12-07T18:43:11.255Z  INFO 1 --- [           main] c.c.a.AnalyticsServiceApplication        : Started AnalyticsServiceApplication in 4.908 seconds (process running for 5.619)
+analytics-service-1  | 2026-12-07T18:43:16.313Z  INFO 1 --- [nio-8083-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+analytics-service-1  | 2026-12-07T18:43:16.314Z  INFO 1 --- [nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+analytics-service-1  | 2026-12-07T18:43:16.329Z  INFO 1 --- [nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 15 ms
+analytics-service-1  | 2026-12-07T18:43:16.726Z  INFO 1 --- [nio-8083-exec-1] c.c.analytics.ArchiveClient              : Запрос в currency-service: USD
+analytics-service-1  | 2026-12-07T18:43:16.848Z  INFO 1 --- [nio-8083-exec-1] c.c.analytics.ArchiveClient              : Запрос в rates-service: USD
+analytics-service-1  | 2026-12-07T18:43:16.917Z  INFO 1 --- [nio-8083-exec-1] c.c.analytics.AnalyticsController        : Сводка USD посчитана
+analytics-service-1  | 2026-12-07T18:43:16.949Z  INFO 1 --- [nio-8083-exec-2] c.c.analytics.AnalyticsController        : Сводка USD из кэша
+analytics-service-1  | 2026-12-07T18:43:16.968Z  INFO 1 --- [nio-8083-exec-3] c.c.analytics.ArchiveClient              : Запрос в currency-service: USD
+analytics-service-1  | 2026-12-07T18:43:16.974Z  INFO 1 --- [nio-8083-exec-3] c.c.analytics.ArchiveClient              : Запрос в rates-service: USD
+analytics-service-1  | 2026-12-07T18:43:16.981Z  INFO 1 --- [nio-8083-exec-3] c.c.analytics.ArchiveClient              : Запрос в currency-service: EUR
+analytics-service-1  | 2026-12-07T18:43:16.985Z  INFO 1 --- [nio-8083-exec-3] c.c.analytics.ArchiveClient              : Запрос в rates-service: EUR
+analytics-service-1  | 2026-12-07T18:43:16.990Z  INFO 1 --- [nio-8083-exec-3] c.c.analytics.AnalyticsController        : Конвертация 100 USD -> EUR
+analytics-service-1  | 2026-12-07T18:43:17.012Z  INFO 1 --- [nio-8083-exec-5] c.c.analytics.ArchiveClient              : Запрос в currency-service: EUR
+analytics-service-1  | 2026-12-07T18:43:17.016Z  INFO 1 --- [nio-8083-exec-5] c.c.analytics.ArchiveClient              : Запрос в rates-service: EUR
+gateway-1            | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+gateway-1            | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+gateway-1            | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+gateway-1            | 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+gateway-1            | 10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf
+redis-1              | 1:C 07 Dec 2026 18:42:59.598 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+redis-1              | 1:C 07 Dec 2026 18:42:59.598 * Redis version=7.4.12, bits=64, commit=00000000, modified=0, pid=1, just started
+redis-1              | 1:C 07 Dec 2026 18:42:59.598 # Warning: no config file specified, using the default config. In order to specify a config file use redis-server /path/to/redis.conf
+redis-1              | 1:M 07 Dec 2026 18:42:59.599 * monotonic clock: POSIX clock_gettime
+redis-1              | 1:M 07 Dec 2026 18:42:59.600 * Running mode=standalone, port=6379.
+redis-1              | 1:M 07 Dec 2026 18:42:59.600 * Server initialized
+redis-1              | 1:M 07 Dec 2026 18:42:59.600 * Ready to accept connections tcp
+gateway-1            | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+gateway-1            | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+gateway-1            | 20-envsubst-on-templates.sh: Running envsubst on /etc/nginx/templates/default.conf.template to /etc/nginx/conf.d/default.conf
+gateway-1            | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+gateway-1            | /docker-entrypoint.sh: Configuration complete; ready for start up
+gateway-1            | 2026/12/07 18:43:05 [notice] 1#1: using the "epoll" event method
+gateway-1            | 2026/12/07 18:43:05 [notice] 1#1: nginx/1.27.5
+gateway-1            | 2026/12/07 18:43:05 [notice] 1#1: built by gcc 14.2.0 (Alpine 14.2.0) 
+gateway-1            | 2026/12/07 18:43:05 [notice] 1#1: OS: Linux 7.0.14-linuxkit
+gateway-1            | 2026/12/07 18:43:05 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1048576:1048576
+gateway-1            | 2026/12/07 18:43:05 [notice] 1#1: start worker processes
+gateway-1            | 2026/12/07 18:43:05 [notice] 1#1: start worker process 35
+gateway-1            | 2026/12/07 18:43:05 [notice] 1#1: start worker process 36
+gateway-1            | 2026/12/07 18:43:05 [notice] 1#1: start worker process 37
+gateway-1            | 2026/12/07 18:43:05 [notice] 1#1: start worker process 38
+gateway-1            | 2026/12/07 18:43:05 [notice] 1#1: start worker process 39
+gateway-1            | 2026/12/07 18:43:05 [notice] 1#1: start worker process 40
+gateway-1            | 10.254.254.1 - - [07/Dec/2026:18:43:15 +0000] "GET /health HTTP/1.1" 200 35 "-" "curl/8.7.1" "-"
+gateway-1            | 10.254.254.1 - - [07/Dec/2026:18:43:15 +0000] "POST /currencies HTTP/1.1" 201 54 "-" "curl/8.7.1" "-"
+gateway-1            | 10.254.254.1 - - [07/Dec/2026:18:43:15 +0000] "POST /currencies HTTP/1.1" 201 43 "-" "curl/8.7.1" "-"
+gateway-1            | 10.254.254.1 - - [07/Dec/2026:18:43:15 +0000] "GET /currencies HTTP/1.1" 200 89 "-" "curl/8.7.1" "-"
+analytics-service-1  | 2026-12-07T18:43:17.022Z  INFO 1 --- [nio-8083-exec-5] c.c.analytics.AnalyticsController        : Конвертация 10 EUR -> RUB
+analytics-service-1  | 2026-12-07T18:43:17.179Z  INFO 1 --- [nio-8083-exec-7] c.c.analytics.ArchiveClient              : Запрос в currency-service: CNY
+gateway-1            | 10.254.254.1 - - [07/Dec/2026:18:43:16 +0000] "POST /rates HTTP/1.1" 201 72 "-" "curl/8.7.1" "-"
+gateway-1            | 10.254.254.1 - - [07/Dec/2026:18:43:16 +0000] "POST /rates HTTP/1.1" 201 72 "-" "curl/8.7.1" "-"
+gateway-1            | 10.254.254.1 - - [07/Dec/2026:18:43:16 +0000] "POST /rates HTTP/1.1" 201 72 "-" "curl/8.7.1" "-"
+gateway-1            | 10.254.254.1 - - [07/Dec/2026:18:43:16 +0000] "POST /rates HTTP/1.1" 201 73 "-" "curl/8.7.1" "-"
+gateway-1            | 10.254.254.1 - - [07/Dec/2026:18:43:16 +0000] "GET /rates?currency=USD HTTP/1.1" 200 207 "-" "curl/8.7.1" "-"
+gateway-1            | 10.254.254.1 - - [07/Dec/2026:18:43:16 +0000] "GET /analytics/summary/USD HTTP/1.1" 200 191 "-" "curl/8.7.1" "-"
+gateway-1            | 10.254.254.1 - - [07/Dec/2026:18:43:16 +0000] "GET /analytics/summary/USD HTTP/1.1" 200 191 "-" "curl/8.7.1" "-"
+gateway-1            | 10.254.254.1 - - [07/Dec/2026:18:43:16 +0000] "GET /analytics/convert?from=USD&to=EUR&amount=100 HTTP/1.1" 200 64 "-" "curl/8.7.1" "-"
+gateway-1            | 10.254.254.1 - - [07/Dec/2026:18:43:17 +0000] "GET /analytics/convert?from=EUR&to=RUB&amount=10 HTTP/1.1" 200 65 "-" "curl/8.7.1" "-"
+gateway-1            | 10.254.254.1 - - [07/Dec/2026:18:43:17 +0000] "POST /rates HTTP/1.1" 422 178 "-" "curl/8.7.1" "-"
+gateway-1            | 10.254.254.1 - - [07/Dec/2026:18:43:17 +0000] "POST /rates HTTP/1.1" 409 161 "-" "curl/8.7.1" "-"
+gateway-1            | 10.254.254.1 - - [07/Dec/2026:18:43:17 +0000] "GET /analytics/summary/CNY HTTP/1.1" 404 170 "-" "curl/8.7.1" "-"
+db-1                 | The files belonging to this database system will be owned by user "postgres".
+db-1                 | This user must also own the server process.
+db-1                 | 
+db-1                 | The database cluster will be initialized with locale "en_US.utf8".
+db-1                 | The default database encoding has accordingly been set to "UTF8".
+db-1                 | The default text search configuration will be set to "english".
+db-1                 | 
+db-1                 | Data page checksums are disabled.
+db-1                 | 
+db-1                 | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+db-1                 | creating subdirectories ... ok
+db-1                 | selecting dynamic shared memory implementation ... posix
+db-1                 | selecting default max_connections ... 100
+db-1                 | selecting default shared_buffers ... 128MB
+db-1                 | selecting default time zone ... Etc/UTC
+db-1                 | creating configuration files ... ok
+db-1                 | running bootstrap script ... ok
+db-1                 | performing post-bootstrap initialization ... ok
+db-1                 | syncing data to disk ... ok
+db-1                 | 
+db-1                 | 
+db-1                 | Success. You can now start the database server using:
+db-1                 | 
+db-1                 |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+db-1                 | 
+db-1                 | initdb: warning: enabling "trust" authentication for local connections
+db-1                 | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+db-1                 | waiting for server to start....2026-12-07 18:43:00.235 UTC [48] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+db-1                 | 2026-12-07 18:43:00.235 UTC [48] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1                 | 2026-12-07 18:43:00.246 UTC [51] LOG:  database system was shut down at 2026-12-07 18:43:00 UTC
+db-1                 | 2026-12-07 18:43:00.248 UTC [48] LOG:  database system is ready to accept connections
+db-1                 |  done
+db-1                 | server started
+db-1                 | CREATE DATABASE
+db-1                 | 
+db-1                 | 
+db-1                 | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+db-1                 | 
+db-1                 | waiting for server to shut down....2026-12-07 18:43:00.516 UTC [48] LOG:  received fast shutdown request
+db-1                 | 2026-12-07 18:43:00.517 UTC [48] LOG:  aborting any active transactions
+db-1                 | 2026-12-07 18:43:00.518 UTC [48] LOG:  background worker "logical replication launcher" (PID 54) exited with exit code 1
+db-1                 | 2026-12-07 18:43:00.519 UTC [49] LOG:  shutting down
+db-1                 | 2026-12-07 18:43:00.519 UTC [49] LOG:  checkpoint starting: shutdown immediate
+db-1                 | 2026-12-07 18:43:00.565 UTC [49] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.032 s, sync=0.012 s, total=0.047 s; sync files=301, longest=0.005 s, average=0.001 s; distance=4346 kB, estimate=4346 kB; lsn=0/1943008, redo lsn=0/1943008
+db-1                 | 2026-12-07 18:43:00.569 UTC [48] LOG:  database system is shut down
+db-1                 |  done
+db-1                 | server stopped
+db-1                 | 
+db-1                 | PostgreSQL init process complete; ready for start up.
+db-1                 | 
+db-1                 | 2026-12-07 18:43:00.642 UTC [1] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+db-1                 | 2026-12-07 18:43:00.643 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1                 | 2026-12-07 18:43:00.643 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1                 | 2026-12-07 18:43:00.644 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1                 | 2026-12-07 18:43:00.646 UTC [64] LOG:  database system was shut down at 2026-12-07 18:43:00 UTC
+db-1                 | 2026-12-07 18:43:00.647 UTC [1] LOG:  database system is ready to accept connections
+rates-service-1      | 
+rates-service-1      |   .   ____          _            __ _ _
+rates-service-1      |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+rates-service-1      | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+rates-service-1      |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+rates-service-1      |   '  |____| .__|_| |_|_| |_\__, | / / / /
+rates-service-1      |  =========|_|==============|___/=/_/_/_/
+rates-service-1      | 
+rates-service-1      |  :: Spring Boot ::                (v3.3.5)
+rates-service-1      | 
+rates-service-1      | 2026-12-07T18:43:06.792Z  INFO 1 --- [           main] c.c.rates.RatesServiceApplication        : Starting RatesServiceApplication v1.0.0 using Java 17.0.21.1 with PID 1 (/app/app.jar started by root in /app)
+rates-service-1      | 2026-12-07T18:43:06.795Z  INFO 1 --- [           main] c.c.rates.RatesServiceApplication        : No active profile set, falling back to 1 default profile: "default"
+rates-service-1      | 2026-12-07T18:43:08.713Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+rates-service-1      | 2026-12-07T18:43:08.794Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 61 ms. Found 1 JPA repository interface.
+rates-service-1      | 2026-12-07T18:43:09.511Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8082 (http)
+currency-service-1   | 
+currency-service-1   |   .   ____          _            __ _ _
+currency-service-1   |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+currency-service-1   | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+currency-service-1   |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+currency-service-1   |   '  |____| .__|_| |_|_| |_\__, | / / / /
+currency-service-1   |  =========|_|==============|___/=/_/_/_/
+currency-service-1   | 
+currency-service-1   |  :: Spring Boot ::                (v3.3.5)
+currency-service-1   | 
+currency-service-1   | 2026-12-07T18:43:06.858Z  INFO 1 --- [           main] c.c.currency.CurrencyServiceApplication  : Starting CurrencyServiceApplication v1.0.0 using Java 17.0.21.1 with PID 1 (/app/app.jar started by root in /app)
+currency-service-1   | 2026-12-07T18:43:06.873Z  INFO 1 --- [           main] c.c.currency.CurrencyServiceApplication  : No active profile set, falling back to 1 default profile: "default"
+currency-service-1   | 2026-12-07T18:43:08.554Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+currency-service-1   | 2026-12-07T18:43:08.776Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 166 ms. Found 1 JPA repository interface.
+currency-service-1   | 2026-12-07T18:43:09.556Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8081 (http)
+rates-service-1      | 2026-12-07T18:43:09.548Z  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+rates-service-1      | 2026-12-07T18:43:09.548Z  INFO 1 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+rates-service-1      | 2026-12-07T18:43:09.596Z  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+rates-service-1      | 2026-12-07T18:43:09.597Z  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2665 ms
+rates-service-1      | 2026-12-07T18:43:09.989Z  INFO 1 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+rates-service-1      | 2026-12-07T18:43:10.205Z  INFO 1 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+rates-service-1      | 2026-12-07T18:43:10.320Z  INFO 1 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+rates-service-1      | 2026-12-07T18:43:10.922Z  INFO 1 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+currency-service-1   | 2026-12-07T18:43:09.578Z  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+currency-service-1   | 2026-12-07T18:43:09.579Z  INFO 1 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+currency-service-1   | 2026-12-07T18:43:09.735Z  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+currency-service-1   | 2026-12-07T18:43:09.738Z  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2750 ms
+currency-service-1   | 2026-12-07T18:43:10.174Z  INFO 1 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+currency-service-1   | 2026-12-07T18:43:10.222Z  INFO 1 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+currency-service-1   | 2026-12-07T18:43:10.283Z  INFO 1 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+currency-service-1   | 2026-12-07T18:43:10.727Z  INFO 1 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+currency-service-1   | 2026-12-07T18:43:10.766Z  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+currency-service-1   | 2026-12-07T18:43:11.022Z  INFO 1 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@5844a2d1
+currency-service-1   | 2026-12-07T18:43:11.024Z  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+currency-service-1   | 2026-12-07T18:43:12.400Z  INFO 1 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+currency-service-1   | 2026-12-07T18:43:12.519Z  INFO 1 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+currency-service-1   | 2026-12-07T18:43:13.969Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8081 (http) with context path '/'
+currency-service-1   | 2026-12-07T18:43:13.983Z  INFO 1 --- [           main] c.c.currency.CurrencyServiceApplication  : Started CurrencyServiceApplication in 7.83 seconds (process running for 8.7)
+currency-service-1   | 2026-12-07T18:43:15.128Z  INFO 1 --- [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+currency-service-1   | 2026-12-07T18:43:15.128Z  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+rates-service-1      | 2026-12-07T18:43:11.011Z  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+rates-service-1      | 2026-12-07T18:43:11.425Z  INFO 1 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@615b5480
+rates-service-1      | 2026-12-07T18:43:11.428Z  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+rates-service-1      | 2026-12-07T18:43:12.648Z  INFO 1 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+rates-service-1      | 2026-12-07T18:43:12.720Z  WARN 1 --- [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Warning Code: 0, SQLState: 00000
+currency-service-1   | 2026-12-07T18:43:15.130Z  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+rates-service-1      | 2026-12-07T18:43:12.721Z  WARN 1 --- [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : constraint "ukstbclq79w5jylesfcl8xdmow7" of relation "currency_rates" does not exist, skipping
+rates-service-1      | 2026-12-07T18:43:12.727Z  INFO 1 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+rates-service-1      | 2026-12-07T18:43:14.074Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8082 (http) with context path '/'
+currency-service-1   | 2026-12-07T18:43:15.513Z  INFO 1 --- [nio-8081-exec-1] c.c.currency.CurrencyController          : POST /currencies USD
+currency-service-1   | 2026-12-07T18:43:15.598Z  INFO 1 --- [nio-8081-exec-2] c.c.currency.CurrencyController          : POST /currencies EUR
+currency-service-1   | 2026-12-07T18:43:15.622Z  INFO 1 --- [nio-8081-exec-3] c.c.currency.CurrencyController          : GET /currencies
+currency-service-1   | 2026-12-07T18:43:15.892Z  INFO 1 --- [nio-8081-exec-4] c.c.currency.CurrencyController          : GET /currencies/USD
+currency-service-1   | 2026-12-07T18:43:16.113Z  INFO 1 --- [nio-8081-exec-5] c.c.currency.CurrencyController          : GET /currencies/USD
+currency-service-1   | 2026-12-07T18:43:16.142Z  INFO 1 --- [nio-8081-exec-6] c.c.currency.CurrencyController          : GET /currencies/USD
+currency-service-1   | 2026-12-07T18:43:16.165Z  INFO 1 --- [nio-8081-exec-7] c.c.currency.CurrencyController          : GET /currencies/EUR
+currency-service-1   | 2026-12-07T18:43:16.756Z  INFO 1 --- [nio-8081-exec-8] c.c.currency.CurrencyController          : GET /currencies/USD
+currency-service-1   | 2026-12-07T18:43:16.971Z  INFO 1 --- [nio-8081-exec-9] c.c.currency.CurrencyController          : GET /currencies/USD
+currency-service-1   | 2026-12-07T18:43:16.982Z  INFO 1 --- [io-8081-exec-10] c.c.currency.CurrencyController          : GET /currencies/EUR
+currency-service-1   | 2026-12-07T18:43:17.013Z  INFO 1 --- [nio-8081-exec-1] c.c.currency.CurrencyController          : GET /currencies/EUR
+currency-service-1   | 2026-12-07T18:43:17.056Z  INFO 1 --- [nio-8081-exec-2] c.c.currency.CurrencyController          : GET /currencies/GBP
+currency-service-1   | 2026-12-07T18:43:17.154Z  INFO 1 --- [nio-8081-exec-3] c.c.currency.CurrencyController          : GET /currencies/USD
+currency-service-1   | 2026-12-07T18:43:17.181Z  INFO 1 --- [nio-8081-exec-4] c.c.currency.CurrencyController          : GET /currencies/CNY
+rates-service-1      | 2026-12-07T18:43:14.084Z  INFO 1 --- [           main] c.c.rates.RatesServiceApplication        : Started RatesServiceApplication in 7.922 seconds (process running for 8.684)
+rates-service-1      | 2026-12-07T18:43:15.721Z  INFO 1 --- [nio-8082-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+rates-service-1      | 2026-12-07T18:43:15.726Z  INFO 1 --- [nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+rates-service-1      | 2026-12-07T18:43:15.729Z  INFO 1 --- [nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms
+rates-service-1      | 2026-12-07T18:43:15.869Z  INFO 1 --- [nio-8082-exec-1] c.currencyarchive.rates.CurrencyClient   : Проверяю валюту USD в currency-service
+rates-service-1      | 2026-12-07T18:43:16.002Z  INFO 1 --- [nio-8082-exec-1] c.currencyarchive.rates.RateController   : POST /rates USD 2026-01-15 92.5
+rates-service-1      | 2026-12-07T18:43:16.111Z  INFO 1 --- [nio-8082-exec-2] c.currencyarchive.rates.CurrencyClient   : Проверяю валюту USD в currency-service
+rates-service-1      | 2026-12-07T18:43:16.118Z  INFO 1 --- [nio-8082-exec-2] c.currencyarchive.rates.RateController   : POST /rates USD 2026-01-16 93.1
+rates-service-1      | 2026-12-07T18:43:16.141Z  INFO 1 --- [nio-8082-exec-3] c.currencyarchive.rates.CurrencyClient   : Проверяю валюту USD в currency-service
+rates-service-1      | 2026-12-07T18:43:16.146Z  INFO 1 --- [nio-8082-exec-3] c.currencyarchive.rates.RateController   : POST /rates USD 2026-01-17 91.8
+rates-service-1      | 2026-12-07T18:43:16.161Z  INFO 1 --- [nio-8082-exec-4] c.currencyarchive.rates.CurrencyClient   : Проверяю валюту EUR в currency-service
+rates-service-1      | 2026-12-07T18:43:16.174Z  INFO 1 --- [nio-8082-exec-4] c.currencyarchive.rates.RateController   : POST /rates EUR 2026-01-17 100.2
+rates-service-1      | 2026-12-07T18:43:16.198Z  INFO 1 --- [nio-8082-exec-5] c.currencyarchive.rates.RateController   : GET /rates currency=USD
+rates-service-1      | 2026-12-07T18:43:16.862Z  INFO 1 --- [nio-8082-exec-6] c.currencyarchive.rates.RateController   : GET /rates currency=USD
+rates-service-1      | 2026-12-07T18:43:16.976Z  INFO 1 --- [nio-8082-exec-7] c.currencyarchive.rates.RateController   : GET /rates currency=USD
+rates-service-1      | 2026-12-07T18:43:16.986Z  INFO 1 --- [nio-8082-exec-8] c.currencyarchive.rates.RateController   : GET /rates currency=EUR
+rates-service-1      | 2026-12-07T18:43:17.018Z  INFO 1 --- [nio-8082-exec-9] c.currencyarchive.rates.RateController   : GET /rates currency=EUR
+rates-service-1      | 2026-12-07T18:43:17.049Z  INFO 1 --- [io-8082-exec-10] c.currencyarchive.rates.CurrencyClient   : Проверяю валюту GBP в currency-service
+rates-service-1      | 2026-12-07T18:43:17.153Z  INFO 1 --- [nio-8082-exec-1] c.currencyarchive.rates.CurrencyClient   : Проверяю валюту USD в currency-service

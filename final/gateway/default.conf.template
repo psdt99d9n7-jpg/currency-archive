@@ -1,0 +1,25 @@
+server {
+    listen 80;
+
+    default_type application/json;
+
+    location = /health {
+        return 200 '{"status":"UP","service":"gateway"}';
+    }
+
+    location /currencies {
+        proxy_pass ${CURRENCY_SERVICE_URL};
+    }
+
+    location /rates {
+        proxy_pass ${RATES_SERVICE_URL};
+    }
+
+    location /analytics/ {
+        proxy_pass ${ANALYTICS_SERVICE_URL};
+    }
+
+    location / {
+        return 404 '{"status":404,"error":"Not Found"}';
+    }
+}

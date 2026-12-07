@@ -1,0 +1,90 @@
+$ curl -s http://localhost:8080/rates
+[{"id":1,"currency":"USD","rate":92.5000,"rateDate":"2026-01-15"},{"id":2,"currency":"USD","rate":93.1000,"rateDate":"2026-01-16"},{"id":3,"currency":"USD","rate":91.8000,"rateDate":"2026-01-17"},{"id":4,"currency":"EUR","rate":100.2000,"rateDate":"2026-01-17"}]
+
+$ docker compose down
+ Container final-gateway-1 Stopping 
+ Container final-gateway-1 Stopped 
+ Container final-gateway-1 Removing 
+ Container final-gateway-1 Removed 
+ Container final-analytics-service-1 Stopping 
+ Container final-analytics-service-1 Stopped 
+ Container final-analytics-service-1 Removing 
+ Container final-analytics-service-1 Removed 
+ Container final-redis-1 Stopping 
+ Container final-rates-service-1 Stopping 
+ Container final-redis-1 Stopped 
+ Container final-redis-1 Removing 
+ Container final-redis-1 Removed 
+ Container final-rates-service-1 Stopped 
+ Container final-rates-service-1 Removing 
+ Container final-rates-service-1 Removed 
+ Container final-currency-service-1 Stopping 
+ Container final-currency-service-1 Stopped 
+ Container final-currency-service-1 Removing 
+ Container final-currency-service-1 Removed 
+ Container final-db-1 Stopping 
+ Container final-db-1 Stopped 
+ Container final-db-1 Removing 
+ Container final-db-1 Removed 
+ Network final_appnet Removing 
+ Network final_appnet Removed 
+
+
+$ docker volume ls | grep final_db_data
+local     final_db_data
+
+
+$ docker compose up -d
+ Network final_appnet Creating 
+ Network final_appnet Created 
+ Container final-redis-1 Creating 
+ Container final-db-1 Creating 
+ Container final-db-1 Created 
+ Container final-currency-service-1 Creating 
+ Container final-redis-1 Created 
+ Container final-currency-service-1 Created 
+ Container final-rates-service-1 Creating 
+ Container final-rates-service-1 Created 
+ Container final-analytics-service-1 Creating 
+ Container final-analytics-service-1 Created 
+ Container final-gateway-1 Creating 
+ Container final-gateway-1 Created 
+ Container final-db-1 Starting 
+ Container final-redis-1 Starting 
+ Container final-db-1 Started 
+ Container final-db-1 Waiting 
+ Container final-redis-1 Started 
+ Container final-db-1 Healthy 
+ Container final-currency-service-1 Starting 
+ Container final-currency-service-1 Started 
+ Container final-rates-service-1 Starting 
+ Container final-rates-service-1 Started 
+ Container final-analytics-service-1 Starting 
+ Container final-analytics-service-1 Started 
+ Container final-gateway-1 Starting 
+ Container final-gateway-1 Started 
+
+
+$ curl -s http://localhost:8080/rates
+[{"id":1,"currency":"USD","rate":92.5000,"rateDate":"2026-01-15"},{"id":2,"currency":"USD","rate":93.1000,"rateDate":"2026-01-16"},{"id":3,"currency":"USD","rate":91.8000,"rateDate":"2026-01-17"},{"id":4,"currency":"EUR","rate":100.2000,"rateDate":"2026-01-17"}]
+
+$ curl -s http://localhost:8080/currencies
+[{"code":"EUR","name":"Евро"},{"code":"USD","name":"Доллар США"}]
+
+$ docker compose exec -T db psql -U postgres -d app -c 'select * from currencies;' -c 'select * from currency_rates order by id;'
+ code |    name    
+------+------------
+ USD  | Доллар США
+ EUR  | Евро
+(2 rows)
+
+ id | currency |   rate   | rate_date  
+----+----------+----------+------------
+  1 | USD      |  92.5000 | 2026-01-15
+  2 | USD      |  93.1000 | 2026-01-16
+  3 | USD      |  91.8000 | 2026-01-17
+  4 | EUR      | 100.2000 | 2026-01-17
+(4 rows)
+
+
+

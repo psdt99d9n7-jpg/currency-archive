@@ -1,0 +1,94 @@
+x-db-env: &db-env
+  DB_HOST: db
+  DB_PORT: "5432"
+  DB_NAME: app
+  DB_USER: postgres
+  DB_PASSWORD: "1234"
+
+services:
+  gateway:
+    build: ./gateway
+    ports:
+      - "8080:80"
+    environment:
+      CURRENCY_SERVICE_URL: http://currency-service:8081
+      RATES_SERVICE_URL: http://rates-service:8082
+      ANALYTICS_SERVICE_URL: http://analytics-service:8083
+    depends_on:
+      currency-service:
+        condition: service_started
+      rates-service:
+        condition: service_started
+      analytics-service:
+        condition: service_started
+    networks:
+      - appnet
+
+  currency-service:
+    build: ./currency-service
+    environment:
+      <<: *db-env
+      SERVER_PORT: "8081"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - appnet
+
+  rates-service:
+    build: ./rates-service
+    environment:
+      <<: *db-env
+      SERVER_PORT: "8082"
+      CURRENCY_SERVICE_URL: http://currency-service:8081
+    depends_on:
+      db:
+        condition: service_healthy
+      currency-service:
+        condition: service_started
+    networks:
+      - appnet
+
+  analytics-service:
+    build: ./analytics-service
+    environment:
+      SERVER_PORT: "8083"
+      CURRENCY_SERVICE_URL: http://currency-service:8081
+      RATES_SERVICE_URL: http://rates-service:8082
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      CACHE_TTL_SECONDS: "30"
+    depends_on:
+      - currency-service
+      - rates-service
+      - redis
+    networks:
+      - appnet
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "1234"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d app"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - appnet
+
+  redis:
+    image: redis:7-alpine
+    networks:
+      - appnet
+
+volumes:
+  db_data:
+
+networks:
+  appnet:
+    driver: bridge
