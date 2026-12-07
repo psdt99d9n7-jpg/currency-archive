@@ -1,0 +1,57 @@
+$ curl -s -i -X POST http://localhost:8080/rates -H 'Content-Type: application/json' -d '{"currency":"USD","rate":92.5,"rateDate":"2026-01-15"}'
+HTTP/1.1 201 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 07 Dec 2026 18:37:13 GMT
+
+{"id":1,"currency":"USD","rate":92.5,"rateDate":"2026-01-15"}
+
+$ curl -s -i -X POST http://localhost:8080/rates -H 'Content-Type: application/json' -d '{"currency":"EUR","rate":100.2,"rateDate":"2026-01-15"}'
+HTTP/1.1 201 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 07 Dec 2026 18:37:13 GMT
+
+{"id":2,"currency":"EUR","rate":100.2,"rateDate":"2026-01-15"}
+
+$ curl -s http://localhost:8080/rates
+[{"id":1,"currency":"USD","rate":92.5000,"rateDate":"2026-01-15"},{"id":2,"currency":"EUR","rate":100.2000,"rateDate":"2026-01-15"}]
+
+$ curl -s http://localhost:8080/rates/1
+{"id":1,"currency":"USD","rate":92.5000,"rateDate":"2026-01-15"}
+
+$ curl -s 'http://localhost:8080/rates?currency=USD'
+[{"id":1,"currency":"USD","rate":92.5000,"rateDate":"2026-01-15"}]
+
+$ curl -s http://localhost:8080/currencies
+["EUR","USD"]
+
+$ curl -s -X PUT http://localhost:8080/rates/1 -H 'Content-Type: application/json' -d '{"currency":"USD","rate":93.1,"rateDate":"2026-01-16"}'
+{"id":1,"currency":"USD","rate":93.1,"rateDate":"2026-01-16"}
+
+$ curl -s -i -X DELETE http://localhost:8080/rates/2
+HTTP/1.1 204 
+Date: Mon, 07 Dec 2026 18:37:13 GMT
+
+
+
+$ curl -s http://localhost:8080/rates
+[{"id":1,"currency":"USD","rate":93.1000,"rateDate":"2026-01-16"}]
+
+$ curl -s -i http://localhost:8080/rates/2
+HTTP/1.1 404 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 07 Dec 2026 18:37:13 GMT
+
+{"timestamp":"2026-12-07T18:37:13.805+00:00","status":404,"error":"Not Found","path":"/rates/2"}
+
+$ curl -s -i -X POST http://localhost:8080/rates -H 'Content-Type: application/json' -d '{"currency":"US","rate":-1}'
+HTTP/1.1 400 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 07 Dec 2026 18:37:13 GMT
+Connection: close
+
+{"timestamp":"2026-12-07T18:37:13.847+00:00","status":400,"error":"Bad Request","path":"/rates"}
+

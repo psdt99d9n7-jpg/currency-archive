@@ -1,0 +1,46 @@
+$ curl -s http://localhost:8080/rates
+[{"id":1,"currency":"USD","rate":93.1000,"rateDate":"2026-01-16"}]
+
+$ docker compose down
+ Container currency-api Stopping 
+ Container currency-api Stopped 
+ Container currency-api Removing 
+ Container currency-api Removed 
+ Container currency-db Stopping 
+ Container currency-db Stopped 
+ Container currency-db Removing 
+ Container currency-db Removed 
+ Network compose_appnet Removing 
+ Network compose_appnet Removed 
+
+
+$ docker volume ls | grep db_data
+local     compose_db_data
+
+
+$ docker compose up -d
+ Network compose_appnet Creating 
+ Network compose_appnet Created 
+ Container currency-db Creating 
+ Container currency-db Created 
+ Container currency-api Creating 
+ Container currency-api Created 
+ Container currency-db Starting 
+ Container currency-db Started 
+ Container currency-db Waiting 
+ Container currency-db Healthy 
+ Container currency-api Starting 
+ Container currency-api Started 
+
+
+$ curl -s http://localhost:8080/rates
+[{"id":1,"currency":"USD","rate":93.1000,"rateDate":"2026-01-16"}]
+
+$ docker compose exec -T db psql -U postgres -d app -c 'select * from currency_rates;'
+ id | currency |  rate   | rate_date  
+----+----------+---------+------------
+  1 | USD      | 93.1000 | 2026-01-16
+(1 row)
+
+
+

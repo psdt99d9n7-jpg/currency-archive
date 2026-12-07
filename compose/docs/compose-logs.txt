@@ -1,0 +1,43 @@
+currency-api  | 
+currency-api  |   .   ____          _            __ _ _
+currency-api  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+currency-api  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+currency-api  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+currency-api  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+currency-api  |  =========|_|==============|___/=/_/_/_/
+currency-api  | 
+currency-api  |  :: Spring Boot ::                (v3.3.5)
+currency-api  | 
+currency-api  | 2026-12-07T18:37:20.980Z  INFO 1 --- [           main] c.c.CurrencyArchiveApplication           : Starting CurrencyArchiveApplication v1.0.0 using Java 17.0.21.1 with PID 1 (/app/app.jar started by root in /app)
+currency-api  | 2026-12-07T18:37:20.982Z  INFO 1 --- [           main] c.c.CurrencyArchiveApplication           : No active profile set, falling back to 1 default profile: "default"
+currency-api  | 2026-12-07T18:37:21.466Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+currency-api  | 2026-12-07T18:37:21.494Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 22 ms. Found 1 JPA repository interface.
+currency-api  | 2026-12-07T18:37:21.844Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+currency-api  | 2026-12-07T18:37:21.857Z  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+currency-api  | 2026-12-07T18:37:21.857Z  INFO 1 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+currency-api  | 2026-12-07T18:37:21.885Z  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+currency-api  | 2026-12-07T18:37:21.887Z  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 873 ms
+currency-api  | 2026-12-07T18:37:21.988Z  INFO 1 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+currency-api  | 2026-12-07T18:37:22.019Z  INFO 1 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+currency-api  | 2026-12-07T18:37:22.040Z  INFO 1 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+currency-api  | 2026-12-07T18:37:22.215Z  INFO 1 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+currency-api  | 2026-12-07T18:37:22.230Z  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+currency-api  | 2026-12-07T18:37:22.366Z  INFO 1 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@22048bd6
+currency-api  | 2026-12-07T18:37:22.367Z  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+currency-api  | 2026-12-07T18:37:22.892Z  INFO 1 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+currency-api  | 2026-12-07T18:37:22.924Z  INFO 1 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+currency-api  | 2026-12-07T18:37:23.064Z  INFO 1 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+currency-api  | 2026-12-07T18:37:23.631Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+currency-api  | 2026-12-07T18:37:23.644Z  INFO 1 --- [           main] c.c.CurrencyArchiveApplication           : Started CurrencyArchiveApplication in 2.925 seconds (process running for 3.187)
+currency-api  | 2026-12-07T18:37:24.598Z  INFO 1 --- [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+currency-api  | 2026-12-07T18:37:24.598Z  INFO 1 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+currency-api  | 2026-12-07T18:37:24.600Z  INFO 1 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+currency-db   | 
+currency-db   | PostgreSQL Database directory appears to contain a database; Skipping initialization
+currency-db   | 
+currency-db   | 2026-12-07 18:37:14.839 UTC [1] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+currency-db   | 2026-12-07 18:37:14.839 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+currency-db   | 2026-12-07 18:37:14.839 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+currency-db   | 2026-12-07 18:37:14.841 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+currency-db   | 2026-12-07 18:37:14.845 UTC [30] LOG:  database system was shut down at 2026-12-07 18:37:14 UTC
+currency-db   | 2026-12-07 18:37:14.848 UTC [1] LOG:  database system is ready to accept connections

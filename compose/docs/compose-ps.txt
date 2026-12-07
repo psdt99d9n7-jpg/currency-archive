@@ -1,0 +1,6 @@
+$ docker compose ps
+NAME           IMAGE         COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+currency-api   compose-api   "java -jar app.jar"      api       11 seconds ago   Up 4 seconds              0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+currency-db    postgres:16   "docker-entrypoint.s…"   db        11 seconds ago   Up 10 seconds (healthy)   5432/tcp
+
+
